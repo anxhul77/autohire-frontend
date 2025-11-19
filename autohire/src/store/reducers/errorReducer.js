@@ -1,0 +1,42 @@
+const initialState = {
+  isLoading: false,
+  errorMessage: null,
+  btnLoader:false,
+};
+export const errorReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case "IS_FETCHING":
+      return {
+        ...state,
+        isLoading: true,
+        errorMessage: null,
+      };
+
+    case "IS_SUCSESS":
+      return {
+        ...state,
+        isLoading: false,
+        errorMessage: null,
+      };
+    case "IS_ERROR":
+      return {
+        ...state,
+        isLoading: false,
+        errorMessage: action.payload,
+      };
+ 
+     case "BTN_LOADER":
+     return {
+       ...state,
+       btnloader:false
+     }
+     case "CHECK_AUTH_ERROR":
+      return{
+        ...state,
+        errorMessage:"not authenticted"
+      }
+
+    default:
+      return state;
+  }
+};
