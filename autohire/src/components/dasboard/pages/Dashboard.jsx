@@ -36,31 +36,28 @@ export default function Dashboard({ currroom }) {
 
   const [selectedRoom, setSelectedRoom] = useState(currroom);
   const [showForm, setShowForm] = useState(false);
-  const [rankings, setRankings] = useState([]); // realtime ranking list
+  const [rankings, setRankings] = useState([]);
 
-  // connect socket once when dashboard mounts
+ 
   useEffect(() => {
     connectWebSocket();
   }, []);
 
-  // subscribe to room events (resume_processed / resume_ranked)
   useEffect(() => {
     if (!selectedRoom?.id) return;
 
-    // subscribe on server-side so server knows to push to this ws connection
+
     send({ type: "subscribe", roomId: selectedRoom.id });
 
     const handler = (msg) => {
       if (!msg) return;
 
-      // new processed resume -> refresh rooms or handle UI
+      
       if (msg.type === "resume_processed" && msg.roomId === selectedRoom.id) {
-        // Option 1: Fetch updated room / candidate lists
+        
         dispatch(getRoomsByManager(managerId));
-        // Option 2: optionally include parsed details into UI — RecentResumes also subscribes
       }
 
-      // ranking update — keep local ranking state
       if (msg.type === "resume_ranked" && msg.roomId === selectedRoom.id) {
         setRankings((prev) => {
           const copy = [...prev];
@@ -152,7 +149,7 @@ export default function Dashboard({ currroom }) {
           handleFileChange={handleUplaodResume}
         />
 
-        {/* Stats */}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatsCard
             icon={<FontAwesomeIcon icon={faFileAlt} className="text-white text-xl" />}
@@ -191,13 +188,13 @@ export default function Dashboard({ currroom }) {
           />
         </div>
 
-        {/* Charts */}
+        
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           <ProcessingAnalyticsChart />
           <SkillsDistribution />
         </div>
 
-        {/* Resumes + Notifications */}
+     
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
             <RecentResumes roomId={selectedRoom?.id} rankings={rankings} />
